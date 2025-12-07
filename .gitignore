@@ -1,8 +1,12 @@
 /.vs/
 /bin/
 /obj/
+/Migrations/
+/Properties/launchSettings.json
 *.user
 *.suo
 *.vsidx
 *.cache
 *.log
+*.db
+*.ldb
