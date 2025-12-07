@@ -1,0 +1,61 @@
+﻿@model Employee
+
+@{
+    ViewData["Title"] = "Update Employee";
+}
+
+<form asp-action="Update" method="post">
+
+    <!-- hidden id -->
+    <input type="hidden" asp-for="Id" />
+
+    <div class="container-fluid py-4">
+        <h3 class="fw-bold mb-4">Update Employee</h3>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <div class="row g-3">
+                    <div class="col-md-6 col-12">
+                        <label>Name *</label>
+                        <input asp-for="OrgName" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label>Address *</label>
+                        <textarea asp-for="Address" class="form-control"></textarea>
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6 col-12">
+                        <label>Phone *</label>
+                        <input asp-for="Phone" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label>Mobile *</label>
+                        <input asp-for="Mobile" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6 col-12">
+                        <label>Email *</label>
+                        <input asp-for="Email" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+
+                    <!-- Update only -->
+                    <button type="submit" class="btn btn-primary px-4">Update</button>
+
+                    <a asp-action="Index" class="btn btn-secondary px-4">Back</a>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

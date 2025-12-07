@@ -1,0 +1,91 @@
+﻿@model Employee
+
+@{
+    ViewData["Title"] = "Employee";
+}
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+
+    <div class="container-fluid py-4">
+
+        <h3 class="fw-bold mb-4">Employee</h3>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <!-- Name + Address -->
+                <div class="row g-3">
+
+                    <!-- Name -->
+                    <div class="col-md-6 col-12">
+                        <label asp-for="OrgName" class="form-label"></label>
+                        <input asp-for="OrgName" class="form-control" placeholder="Enter Name" />
+                        <span asp-validation-for="OrgName" class="text-danger"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-md-6 col-12">
+                        <label asp-for="Address" class="form-label"></label>
+                        <textarea asp-for="Address" class="form-control" rows="1" placeholder="Enter Address"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <!-- Phone + Mobile -->
+                <div class="row g-3 mt-1">
+
+                    <!-- Phone -->
+                    <div class="col-md-6 col-12">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" placeholder="Enter Phone Number" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="col-md-6 col-12">
+                        <label asp-for="Mobile" class="form-label"></label>
+                        <input asp-for="Mobile" class="form-control" placeholder="Enter Mobile Number" />
+                        <span asp-validation-for="Mobile" class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <!-- Email -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" placeholder="Enter Email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                </div>
+
+
+                <!-- Buttons -->
+                <div class="text-center mt-4">
+
+                    <!-- Save button visible only in Create Mode -->
+                    @if (Model == null || Model.Id == 0)
+                    {
+                        <button type="submit" class="btn btn-success px-4">Save</button>
+                    }
+
+                    <!-- Update button visible only in Edit Mode -->
+                    @if (Model != null && Model.Id > 0)
+                    {
+                        <button asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary px-4">Update</button>
+                    }
+
+                    <button type="reset" class="btn btn-danger px-4">Clear</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

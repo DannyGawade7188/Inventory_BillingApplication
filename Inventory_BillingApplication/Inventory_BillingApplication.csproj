@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Views\Home\charts\**" />
+    <Compile Remove="Views\Home\components\**" />
+    <Compile Remove="Views\Home\forms\**" />
+    <Compile Remove="Views\Home\maps\**" />
+    <Compile Remove="Views\Home\tables\**" />
+    <Content Remove="Views\Home\charts\**" />
+    <Content Remove="Views\Home\components\**" />
+    <Content Remove="Views\Home\forms\**" />
+    <Content Remove="Views\Home\maps\**" />
+    <Content Remove="Views\Home\tables\**" />
+    <EmbeddedResource Remove="Views\Home\charts\**" />
+    <EmbeddedResource Remove="Views\Home\components\**" />
+    <EmbeddedResource Remove="Views\Home\forms\**" />
+    <EmbeddedResource Remove="Views\Home\maps\**" />
+    <EmbeddedResource Remove="Views\Home\tables\**" />
+    <None Remove="Views\Home\charts\**" />
+    <None Remove="Views\Home\components\**" />
+    <None Remove="Views\Home\forms\**" />
+    <None Remove="Views\Home\maps\**" />
+    <None Remove="Views\Home\tables\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="Views\Home\icon-menu.cshtml" />
+    <Content Remove="Views\Home\sidebar-style-2.cshtml" />
+    <Content Remove="Views\Home\starter-template.cshtml" />
+    <Content Remove="Views\Home\widgets.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Controllers\OrganizationController.cs" />
+    <None Include="Views\Home\icon-menu.cshtml" />
+    <None Include="Views\Home\sidebar-style-2.cshtml" />
+    <None Include="Views\Home\starter-template.cshtml" />
+    <None Include="Views\Home\widgets.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\uploads\" />
+  </ItemGroup>
+
+</Project>

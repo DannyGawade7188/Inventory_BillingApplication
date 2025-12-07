@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+
+    @await Html.PartialAsync("_HcssJss")
+    <!-- Render page-specific CSS -->
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+    <div class="wrapper">
+
+        <!-- Sidebar -->
+        <div class="sidebar" data-background-color="dark">
+            @await Html.PartialAsync("_Sidebar")
+        </div>
+
+        <!-- Main Panel -->
+        <div class="main-panel">
+
+                @await Html.PartialAsync("_Navbar")
+           
+      
+            <!-- Page Content -->
+            <div class="container">
+                @RenderBody()
+            </div>
+
+            <!-- Footer -->
+            @await Html.PartialAsync("_Footer")
+
+        </div>
+    </div>
+
+    @await Html.PartialAsync("_FJss")
+    @await RenderSectionAsync("Scripts", required: false)
+    <!-- SweetAlert CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // SweetAlert for Success
+        @if (TempData["success"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: '@TempData["success"]',
+                        timer: 5000,
+                        showConfirmButton: false
+                    });
+                </text>
+        }
+
+        // SweetAlert for Error
+        @if (TempData["error"] != null)
+        {
+                <text>
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: '@TempData["error"]'
+                    });
+                </text>
+        }
+    </script>
+
+</body>
+</html>

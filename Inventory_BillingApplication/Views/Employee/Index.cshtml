@@ -1,0 +1,79 @@
+﻿@model List<Employee>
+
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+
+<h3 class="fw-bold mb-3">Employee List</h3>
+
+<a asp-action="Create" class="btn btn-success mb-3">Add Employee</a>
+
+<!-- 🔥 Responsive Wrapper -->
+<div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Sr No</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th class="text-center" style="width:150px;">Action</th>
+            </tr>
+        </thead>
+        @{
+            int sr = 1;
+        }
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@sr</td>
+                    <td>@item.OrgName</td>
+                    <td>@item.Address</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Mobile</td>
+                    <td>@item.Email</td>
+
+                    <td class="text-center">
+                        <a asp-action="Update" asp-route-id="@item.Id" class="btn btn-primary btn-sm">Edit</a>
+
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post"
+                              class="d-inline delete-form">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                sr++;
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // delete confirm
+    document.querySelectorAll(".delete-form").forEach(form => {
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This employee will be deleted!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, delete!"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36121.58 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Inventory_BillingApplication", "Inventory_BillingApplication\Inventory_BillingApplication.csproj", "{DECD388B-26A0-4CC9-AE92-AC961A5D471E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DECD388B-26A0-4CC9-AE92-AC961A5D471E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DECD388B-26A0-4CC9-AE92-AC961A5D471E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DECD388B-26A0-4CC9-AE92-AC961A5D471E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DECD388B-26A0-4CC9-AE92-AC961A5D471E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E7D56EBF-232B-4E3F-B421-155196E31113}
+	EndGlobalSection
+EndGlobal

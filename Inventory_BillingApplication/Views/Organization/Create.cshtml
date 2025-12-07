@@ -1,0 +1,206 @@
+﻿
+@{
+    ViewData["Title"] = "Organization";
+}
+
+@model Organization
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div class="container-fluid py-4">
+
+        <h3 class="fw-bold mb-4">Organization</h3>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <!-- Name + Address -->
+                <div class="row g-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Name *</label>
+                        <input type="text" asp-for="OrgName" class="form-control" id="txtOrgName" placeholder="Enter Name" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Address *</label>
+                        <textarea class="form-control" asp-for="Address" id="txtAddress" placeholder="Enter Address" rows="1"></textarea>
+                    </div>
+                </div>
+
+                <!-- City + Pincode -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">City *</label>
+                        <select id="ddl_City" class="form-select">
+                            <option>Select City</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Pincode *</label>
+                        <input type="text" asp-for="Pincode" id="txtPincode" class="form-control" placeholder="Enter Pincode" />
+                    </div>
+                </div>
+
+                <!-- Owner + Phone -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Owner Name *</label>
+                        <input type="text" id="txtOwnerName" asp-for="OwnerName" class="form-control" placeholder="Enter Owner Name" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="text" id="txtPhone" asp-for="Phone" class="form-control" placeholder="Enter Phone Number" />
+                    </div>
+                </div>
+
+                <!-- Mobile + Email -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Mobile Number *</label>
+                        <input type="text" id="txtMobile" asp-for="Mobile" class="form-control" placeholder="Enter Mobile Number" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Email *</label>
+                        <input type="email" id="txtEmail" asp-for="Email" class="form-control" placeholder="Enter Email" />
+                    </div>
+                </div>
+
+                <!-- Website + GST -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Website</label>
+                        <input type="text" id="txtWebsite" asp-for="Website" class="form-control" placeholder="Enter Website" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">GST Number</label>
+                        <input type="text" id="txtVat" class="form-control" asp-for="GSTNumber" placeholder="Enter GST Number" />
+                    </div>
+                </div>
+
+                <hr class="my-4">
+                <h4 class="fw-bold">Bank Details</h4>
+
+                <!-- Bank Name + Branch -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Bank Name *</label>
+                        <input type="text" id="txtBankName" class="form-control" asp-for="BankName" placeholder="Enter Bank Name" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Branch Name *</label>
+                        <input type="text" id="txtBranchName" class="form-control" asp-for="BranchName" placeholder="Enter Branch Name" />
+                    </div>
+                </div>
+
+                <!-- Holder Name + Account No -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Account Holder Name *</label>
+                        <input type="text" id="txtAccountHolder" class="form-control" asp-for="AccountHolder" placeholder="Enter Account Holder Name" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Account Number *</label>
+                        <input type="text" id="txtAccountNumber" class="form-control" asp-for="AccountNumber" placeholder="Enter Account Number" />
+                    </div>
+                </div>
+
+                <!-- IFSC + Drug License -->
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">IFSC Code *</label>
+                        <input type="text" id="txtIfscCode" class="form-control" asp-for="IFSC" placeholder="Enter IFSC Code" />
+                    </div>
+
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Drug License No *</label>
+                        <input type="text" id="txtDrugLicense" class="form-control" asp-for="DrugLicense" placeholder="Enter Drug License No" />
+                    </div>
+                </div>
+
+                <!-- UPI -->
+                <div class="row g-3 mt-1 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">UPI ID / Wallet Number *</label>
+                        <input type="text" id="txtGpayNo" class="form-control" asp-for="UPI" placeholder="Enter UPI ID" />
+                    </div>
+                </div>
+
+                <!-- Uploads -->
+                <div class="row g-3 mt-1 mb-2">
+
+                    <div class="row g-3 mt-1 mb-2">
+
+                        <!-- Logo -->
+                        <div class="col-md-4 col-12">
+                            <label class="form-label">Logo *</label>
+                            <input type="file" asp-for="LogoFile" class="form-control" accept="image/*" onchange="previewImage(this, 'imgLogo')" />
+                            <img id="imgLogo" class="img-thumbnail mt-2" style="max-height:120px; display:none;" />
+                        </div>
+
+                        <!-- Stamp -->
+                        <div class="col-md-4 col-12">
+                            <label class="form-label">Stamp *</label>
+                            <input type="file" asp-for="StampFile" class="form-control" accept="image/*" onchange="previewImage(this, 'imgStamp')" />
+                            <img id="imgStamp" class="img-thumbnail mt-2" style="max-height:120px; display:none;" />
+                        </div>
+
+                        <!-- Sign -->
+                        <div class="col-md-4 col-12">
+                            <label class="form-label">Sign *</label>
+                            <input type="file" asp-for="SignFile" class="form-control" accept="image/*" onchange="previewImage(this, 'imgSign')" />
+                            <img id="imgSign" class="img-thumbnail mt-2" style="max-height:120px; display:none;" />
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Bill Prefix -->
+                <div class="row g-3 mt-1 mb-3">
+                    <div class="col-md-6 col-12">
+                        <label class="form-label">Bill Prefix *</label>
+                        <input type="text" id="txtBillNoPrefix" class="form-control" asp-for="BillPrefix" placeholder="Enter Bill Prefix" />
+                    </div>
+                </div>
+                @if (ViewBag.IsNew == true)
+                {
+                    <button asp-action="Create" class="btn btn-success px-4">Save</button>
+                }
+                @if (ViewBag.IsNew == false)
+                {
+                    <button asp-action="Update" class="btn btn-primary px-4">Update</button>
+                }
+
+                <!-- Buttons -->
+                <div class="text-center mt-4">
+                    <button asp-action="Create" class="btn btn-success px-4" >Save</button>
+                    <button asp-action="Update" asp-route-id="@Model.Id" class="btn btn-primary px-4">Update</button>
+                    <button class="btn btn-danger px-4">Clear</button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</form>
+<script>
+    function previewImage(input, imgId) {
+        if (input.files && input.files[0]) {
+            let reader = new FileReader();
+
+            reader.onload = function (e) {
+                let img = document.getElementById(imgId);
+                img.src = e.target.result;
+                img.style.display = "block";
+            };
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
